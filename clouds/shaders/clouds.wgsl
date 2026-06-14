@@ -100,7 +100,7 @@ const ALPHA_CUTOFF : f32 = 0.99;
 
 // Absorption coefficient — controls how opaque a unit of cloud is.
 // Higher = darker interiors and stronger self-shadowing.
-const ABSORPTION   : f32 = 0.15;
+const ABSORPTION   : f32 = 0.25;
 
 // ── Beer-Lambert shadow ray ───────────────────────────────────────────────────
 // Marches from 'pos' toward the sun and accumulates optical depth.
@@ -129,9 +129,9 @@ fn sunTransmittance(pos: vec3<f32>) -> f32 {
 // ── Henyey-Greenstein phase function ─────────────────────────────────────────
 // Models anisotropic scattering: how much light reaches the eye depending on
 // the angle between the view ray and the sun direction.
-//   g =  0.1  → isotropic (uniform glow in all directions)
+//   g =  0.2  → isotropic (uniform glow in all directions)
 //   g =  0.7  → strong forward scattering (silver lining toward sun)
-//   g = -0.5  → back-scattering term (brightens cloud edges facing away)
+//   g = -0.7  → back-scattering term (brightens cloud edges facing away)
 // We blend two lobes (forward + back) for a more natural dual-lobe look.
 fn henyeyGreenstein(cos_theta: f32, g: f32) -> f32 {
   let g2 = g * g;
@@ -213,8 +213,9 @@ fn skyColor(ray_d: vec3<f32>, sun_d: vec3<f32>) -> vec3<f32> {
   let sun_disc    = pow(max(cos_sun, 0.0), 1024.0);   // tight disc
   sky            += cloud.sun_color * cloud.sun_intensity * sun_disc * 12.0;
 
-  // Below horizon: fade to dark (ground / underground view)
-  sky *= step(0.0, ray_d.y);
+  // Below horizon: fade to dark navy instead of pure black
+  let ground_color = vec3<f32>(0.08, 0.1, 0.35);
+  sky = mix(ground_color, sky, step(0.0, ray_d.y));
 
   return sky;
 }

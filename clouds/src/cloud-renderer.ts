@@ -24,12 +24,12 @@ export function defaultCloudUniforms(): CloudUniforms {
     sunDir:       [0.3, 0.8, 0.5],
     sunIntensity: 1.0,
     sunColor:     [1.0, 0.95, 0.85],
-    coverage:     0.45,
+    coverage:     0.6,
     cloudBase:    1000.0,
     cloudTop:     3000.0,
     densityScale: 3.0,
     windOffset:   [0, 0],
-    noiseScale:   1 / 5000.0,
+    noiseScale:   1 / 10000.0,
   };
 }
 
